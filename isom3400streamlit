@@ -1,0 +1,46 @@
+import streamlit as st 
+import panda as pd
+import matpoltlib.pyplot as plt
+
+st.title(""Personal Expense Tracker")
+
+if 'expenses'not inst.session_state:
+  st.session_state.expenses = pd.DataFrame(columns=['Date', 'Category', 'Amount','Description'])
+
+with st.form("expense_form"):
+  st.subheader("Add New Expense")
+  date = st.date_input("Date")
+  category = st.selection("Category", ["Transport", "Entertainment","Other"])
+  amount = st.number_input("Amount", min_value=0.0, step=0.01)
+  description = st.test_input("Description")
+
+submitted = st.form_submit_button("Add Expense")
+if submitted:
+  new_expense = pd.DataFrame ({
+    'Date': [date],
+    'Category':[category]
+    'Amount':[amount]
+    'Description':[description]
+})
+
+st.session_state.expenses = pd.concat([st.session_state.expenses, new_expense], ignore_index=True)
+st.success("Expenses added successfully!")
+
+if not st.session_state.expenses.empty
+  st.subheader("Your Expenses")
+  st.dateframe(st.session_state.expenses)
+
+  st.subheader("Summary")
+  total_spent = st.session_state.expenses['Amount'].sum()
+  st.write(f"Total spent: ${total_spent:.2f}")
+
+  category_totals = st.session_state.expenses.groupby('Category')['Amount'].sum()
+
+  fig, ax = plt.subplots(figsize=(10,6))
+  ax.pie(category_totals.values, label=category_totals.index, autopct='%1.1f%%')
+  ax.set_title("Expenses by Category")
+  st.pyplot(fig)
+else:
+  st.info("No expenses recorder yet. Add some expenses above!")
+
+se
